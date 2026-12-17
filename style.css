@@ -1,26 +1,59 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 h1{
     color: #6F4E37;
-    font-size:36px;
-    font-weight: 700;
+    font-size:2.5rem;
+    font-weight: 800;
     text-align: center;
-}
-
-p{
-    font-size:16px;
-    font-weight: 400;
-}
-
-nav a {
-    text-decoration: none;
-}
-
-#banner a {
-    text-decoration: none;
+    font-family: "Orbitron", sans-serif;
 }
 
 h2 {
     text-transform: uppercase;
-    letter-spacing: 2px;
+    letter-spacing: 0.5rem;
+    font-size: 2rem;
+    font-family: "Audiowide", sans-serif;
+}
+
+h3 {
+    font-size: 1.5rem;
+    font-family: "Audiowide", sans-serif;
+}
+
+h4 {
+    font-size: 1rem;
+    font-family: "Audiowide", sans-serif;
+}
+
+strong {
+    font-size: 2rem;
+}
+
+p{
+    font-size:1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    font-family: "Audiowide", sans-serif;
+}
+
+nav a {
+    text-decoration: none;
+    font-family: "Audiowide", sans-serif;
+}
+
+#banner img{
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    padding: 0.3rem;
+}
+
+#banner a {
+    text-decoration: none;
+    font-family: "Audiowide", sans-serif;
 }
 
 #inicio {
@@ -29,13 +62,55 @@ h2 {
   justify-content: center;
   align-items: center;
   text-align: center;
-  padding: 20px;
-}
-
-p {
-    line-height: 1.5;
+  margin: auto;
+  padding: 1.75rem;
+  background-color: #bdbab8;
+  border:  0.2rem #6F4E37 solid;
+  border-radius: 1.5rem;
 }
 
 body{
     background-color: #cfdacb;
+}
+
+.cabecalho-cardapio {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.produtos {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+}
+
+.produtos article {
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    flex: 1;
+    min-width: 200px;
+    padding: 1.2rem;
+    border:  0.2rem #bdbab8 solid;
+    border-radius: 1.5rem;
+    transition: background-color 0.5s;
+}
+
+article:hover {
+    background-color: #bdbab8;
+}
+
+
+.audiowide-regular {
+  font-family: "Audiowide", sans-serif;
+  font-weight: 300;
+  font-style: normal;
+}
+
+.orbitron-normal {
+  font-family: "Orbitron", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
 }
