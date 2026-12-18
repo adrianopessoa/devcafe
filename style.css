@@ -48,39 +48,62 @@ p{
     font-family: "Noto Sans KR", sans-serif;
 }
 
+nav {
+    display: flex;
+    gap: 60px;
+}
+
 nav a {
     text-decoration: none;
     font-family: "Audiowide", sans-serif;
     color: var(--cor-primaria);
 }
 
-#banner {
+.banner {
     padding: 0 0.5rem 0 0.5rem;
     color: var(--cor-primaria);
 }
-#banner img{
-    border-radius: 1rem;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    padding: 0.3rem;
+
+.banner-img {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    overflow-x: auto;
 }
 
-#banner a {
+.banner-img img{
+    width: 25%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.banner a {
     text-decoration: none;
     font-family: "Audiowide", sans-serif;
     color: var(--cor-primaria);
 }
 
+#container-logo img{
+    width: 200px;
+}
+
+#inicio a{
+    text-decoration: none;
+}
+
 #inicio {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  margin: auto;
-  padding: 1.75rem;
-  background-color: var(--cor-borda);
-  border:  0.2rem var(--cor-primaria) solid;
-  border-radius: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: auto;
+    padding: 10px;
+    background-color: var(--cor-borda);
+    border:  3px var(--cor-primaria) solid;
+    border-radius: 15px
 }
 
 body{
@@ -120,16 +143,16 @@ body{
 
 article {
     flex: 1 1 300px;
-    display: flex;          /* Coloca imagem e bloco de texto lado a lado */
-    align-items: center;    /* Alinha verticalmente ao centro */
-    gap: 16px;              /* Espaço entre a imagem e o texto */
+    display: flex;
+    align-items: center; 
+    gap: 16px;
     padding: 16px;
     border-radius: 12px;
 }
 
 .produto-conteudo {
     display: flex;
-    flex-direction: column; /* Empilha título, descrição e preço */
+    flex-direction: column;
     flex: 1;
     gap: 4px;
 }
