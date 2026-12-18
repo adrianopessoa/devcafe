@@ -8,19 +8,19 @@
     --cor-primaria:#6F4E37;
     --cor-borda: #bdbab8;
     --cor-fundo: #cfdacb;
-    --cor-texto: #685c5c;
+    --cor-logo: #685c5c;
 }
 
 h1{
-    color: var(--cor-texto);
+    color: var(--cor-logo);
     font-size:0.65rem;
     font-weight: 800;
     text-align: center;
+    margin-bottom: 8px;
     font-family: "Noto Sans KR", sans-serif;
 }
 
 h2 {
-    text-transform: uppercase;
     letter-spacing: 0.5rem;
     font-size: 2rem;
     font-family: "Audiowide", sans-serif;
@@ -28,6 +28,7 @@ h2 {
 
 h3 {
     font-size: 1.5rem;
+    margin-left: 100px;
     padding: 0.5rem;
     font-family: "Audiowide", sans-serif;
 }
@@ -35,10 +36,6 @@ h3 {
 h4 {
     font-size: 1rem;
     font-family: "Audiowide", sans-serif;
-}
-
-strong {
-    font-size: 2rem;
 }
 
 p{
@@ -60,7 +57,16 @@ nav a {
 }
 
 .banner {
-    padding: 0 0.5rem 0 0.5rem;
+    margin: 50px 0 150px 0;
+    padding: 0 0.5rem 0 0.5rem;    
+}
+
+.banner h2 {
+    margin-left: 100px;
+}
+
+.banner-texto {
+    margin: 5px 0 20px 130px;
     color: var(--cor-primaria);
 }
 
@@ -69,12 +75,11 @@ nav a {
     gap: 15px;
     align-items: center;
     justify-content: center;
-    overflow-x: auto;
 }
 
 .banner-img img{
-    width: 25%;
-    height: 300px;
+    width: 450px;
+    height: 400px;
     object-fit: cover;
     border-radius: 8px;
 }
@@ -99,8 +104,8 @@ nav a {
     justify-content: center;
     align-items: center;
     text-align: center;
-    margin: auto;
     padding: 10px;
+    margin: auto;
     background-color: var(--cor-borda);
     border:  3px var(--cor-primaria) solid;
     border-radius: 15px
@@ -110,6 +115,7 @@ body{
     background-color: var(--cor-fundo);
 }
 
+/* ----------------- Cardápio ------------------- */
 .cabecalho-cardapio {
     display: flex;
     flex-direction: column;
@@ -118,58 +124,60 @@ body{
     text-align: center;
 }
 
-.produtos {
+.categoria {
     display: flex;
-    gap: 24px;
-    flex-wrap: wrap;
-    padding: 0.8rem;
-    align-items: stretch;
+    justify-content: center;
+    gap: 18px;
 }
 
-.produtos article {
-    flex: 1 1 280px;
-    min-width: 200px;
-    min-height: 190px;
-    display: flex;
-    align-items: stretch;
-    gap: 16px;
-    padding: 1.2rem;
-    background-color: transparent;
-    border:  0.2rem var(--cor-borda) solid;
-    border-radius: 1.5rem;
+/* Cards */
+article {
+    width: 400px;
+    border:  3px var(--cor-borda) solid;
+    border-radius: 30px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: row;
+    padding: 10px;
+    gap: 15px;
     transition: background-color 0.5s ease, transform 0.5s ease;
 }
 
-article {
-    flex: 1 1 300px;
-    display: flex;
-    align-items: center; 
-    gap: 16px;
-    padding: 16px;
-    border-radius: 12px;
+.produto-img {
+    width: 150px;
+    transition: transform 0.5s ease;
 }
 
-.produto-conteudo {
+.produto {
     display: flex;
     flex-direction: column;
-    flex: 1;
-    gap: 4px;
 }
 
+.preco {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: auto;
+}
+
+/* Comportamento dos cards e imagens dos produtos */
 article:hover {
     background-color: var(--cor-borda);
     transform: scale(1.05);
 }
 
-article img {
-    align-self: center;
-    flex-shrink: 0;
-    transition: transform 0.5s ease;
+.produto-img:hover {
+    transform: scale(1.15);
 }
 
-.produto-img:hover {
-    transform: scale(1.2);
+/* ------ Rodapé ----- */
+
+footer {
+    margin: 150px 0 50px 100px;
+}
+
+.footer-texto{
+    margin: 20px 0 20px 20px;
+    color: var(--cor-primaria);
 }
 
 /* FONTES */
@@ -185,4 +193,58 @@ article img {
   font-family: "Audiowide", sans-serif;
   font-weight: 400;
   font-style: normal;
+}
+
+/* Ajuste para pequenas telas
+
+@media (max-width:500px){
+    nav {
+        gap: 5px;
+        flex-direction: column;
+    }
+}
+
+@media (max-width:900px){
+    .banner-img,
+    .categoria {
+        flex-wrap: wrap;
+    }
+}
+*/
+@media (max-width: 500px) {
+  nav {
+    gap: 5px;
+    flex-direction: column;
+  }
+
+  .banner h2,
+  .banner-texto,
+  h3 {
+    margin-left: 0;
+  }
+
+  .banner h2 {
+    font-size: 1.5rem;
+    letter-spacing: 0.25rem;
+    text-align: center;
+  }
+
+  .banner-texto {
+    text-align: center;
+  }
+
+  .banner-img img {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .banner-img,
+  .categoria {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  footer {
+    margin: 80px 16px 30px;
+  }
 }
