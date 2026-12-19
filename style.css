@@ -9,6 +9,7 @@
     --cor-borda: #bdbab8;
     --cor-fundo: #cfdacb;
     --cor-logo: #685c5c;
+    --cor-botao: #aca9a8;
 }
 
 h1{
@@ -70,19 +71,32 @@ nav a {
     color: var(--cor-primaria);
 }
 
-.banner-img {
-    display: flex;
-    gap: 15px;
-    align-items: center;
-    justify-content: center;
+.banner-texto > p{
+    max-width: 650px;
+    line-height: 1.8;
+    margin: 15px 0;
+    color: var(--cor-primaria);
 }
 
-.banner-img img{
-    width: 450px;
+.banner-img {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+    /*display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Cria quatro colunas que se ajustam ao espaço disponível. */
+    /*gap: 15px;
+    width: 100%;*/
+
+
+/*.banner-img img{
+    width: 100%;
     height: 400px;
     object-fit: cover;
     border-radius: 8px;
-}
+}*/
 
 .banner a {
     text-decoration: none;
@@ -90,8 +104,68 @@ nav a {
     color: var(--cor-primaria);
 }
 
+/* Container das imagens */
+.carrossel {
+    display: flex;
+    transition: transform 0.8s ease-in-out;
+}
+
+/* Imagens */
+.carrossel img {
+    width: 100%;
+    height: 400px;
+    flex: 0 0 100%;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
 #container-logo img{
     width: 200px;
+}
+
+/* BOTÃO */
+#botao {
+    display: block;
+    margin: 20px 0;
+    padding: 8px 15px;
+    background-color: var(--cor-botao);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 10px;
+    font-family: "Audiowide", sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+#botao:hover {
+    color: #000000;
+    background-color: var(--cor-logo);
+    transform: scale(1.05);
+}
+
+#botao:active {
+    transform: scale(0.95);
+}
+
+/* Botão de promoção */ 
+#btn-revelar {
+    margin-top: 15px;
+    padding: 8px 15px;
+    background-color: var(--cor-botao);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 10px;
+    font-family: "Audiowide", sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+ 
+#btn-revelar:hover {
+    color: #000000;
+    background-color: var(--cor-logo);
+    transform: scale(1.05);
 }
 
 #inicio a{
@@ -128,11 +202,16 @@ body{
     display: flex;
     justify-content: center;
     gap: 18px;
+    flex-wrap: wrap;
+    padding: 0 10px;
 }
 
 /* Cards */
 article {
-    width: 400px;
+    width: 100%;
+    max-width: 400px;
+    min-width: 0;
+    align-items: flex-start;
     border:  3px var(--cor-borda) solid;
     border-radius: 30px;
     box-shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -145,12 +224,75 @@ article {
 
 .produto-img {
     width: 150px;
+    flex-shrink: 0;
     transition: transform 0.5s ease;
 }
 
 .produto {
     display: flex;
     flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.produto p {
+    overflow-wrap: break-word;
+}
+
+/* ----------Botão detalhes dos Produtos ------------ */
+.btn-detalhes {
+    margin-top: 15px;
+    padding: 10px 15px;
+
+    background-color: var(--cor-botao);
+    color: var(--cor-primaria);
+
+    border: none;
+    border-radius: 10px;
+
+    font-family: "Audiowide", sans-serif;
+    font-size: 0.8rem;
+
+    cursor: pointer;
+
+    transition: background-color 0.3s ease,
+                transform 0.3s ease;
+}
+
+.btn-detalhes:hover {
+    color: #000000;
+    background-color: var(--cor-logo);
+    transform: scale(1.05);
+}
+
+.btn-detalhes:active {
+    transform: scale(0.95);
+}
+
+.btn-detalhes:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+.detalhes {
+    margin-top: 15px;
+    padding: 10px;
+
+    background-color: var(--cor-fundo);
+
+    border: 2px solid var(--cor-borda);
+    border-radius: 10px;
+
+    color: var(--cor-primaria);
+}
+
+.detalhes p {
+    font-size: 0.85rem;
+    margin-bottom: 8px;
+}
+
+.oculto {
+    display: none;
 }
 
 .preco {
@@ -159,7 +301,6 @@ article {
     margin-top: auto;
 }
 
-/* Comportamento dos cards e imagens dos produtos */
 article:hover {
     background-color: var(--cor-borda);
     transform: scale(1.05);
@@ -180,8 +321,7 @@ footer {
     color: var(--cor-primaria);
 }
 
-/* FONTES */
-
+/* ---------- FONTES --------- */
 .noto-sans-kr-titulo {
   font-family: "Noto Sans KR", sans-serif;
   font-optical-sizing: auto;
@@ -195,56 +335,101 @@ footer {
   font-style: normal;
 }
 
-/* Ajuste para pequenas telas
+@media (max-width: 768px) {
 
-@media (max-width:500px){
     nav {
-        gap: 5px;
+        gap: 10px;
         flex-direction: column;
+        align-items: center;
     }
-}
 
-@media (max-width:900px){
-    .banner-img,
+    .banner h2,
+    .banner-texto,
+    h3 {
+        margin-left: 0;
+    }
+
+    .banner h2 {
+        font-size: 1.5rem;
+        letter-spacing: 0.15rem;
+        text-align: center;
+    }
+
+    .banner-texto {
+        text-align: center;
+    }
+
+    .banner {
+        margin: 30px 0 70px;
+    }
+
+    .banner-img {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .banner-img img {
+        width: 100%;
+        height: 220px;
+    }
+
     .categoria {
-        flex-wrap: wrap;
+        flex-direction: column;
+        align-items: center;
+    }
+
+    article {
+        width: 100%;
+        max-width: 400px;
+    }
+
+    footer {
+        margin: 80px 16px 30px;
     }
 }
-*/
-@media (max-width: 500px) {
-  nav {
-    gap: 5px;
-    flex-direction: column;
-  }
 
-  .banner h2,
-  .banner-texto,
-  h3 {
-    margin-left: 0;
-  }
 
-  .banner h2 {
-    font-size: 1.5rem;
-    letter-spacing: 0.25rem;
-    text-align: center;
-  }
+/* Telas pequenas */
+@media (max-width: 480px) {
 
-  .banner-texto {
-    text-align: center;
-  }
+    .banner-img {
+        grid-template-columns: 1fr;
+    }
 
-  .banner-img img {
-    width: 100%;
-    max-width: 300px;
-  }
+    .banner-img img {
+        height: 250px;
+    }
 
-  .banner-img,
-  .categoria {
-    flex-direction: column;
-    align-items: center;
-  }
+    article {
+        gap: 10px;
+        flex-direction: column;
+        align-items: center;
+    }
 
-  footer {
-    margin: 80px 16px 30px;
-  }
+    .produto {
+        width: 100%;
+    }
+
+    .produto-img {
+        width: 120px;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .btn-detalhes {
+        width: 100%;
+    }
+
+    .preco {
+        font-size: 1.5rem;
+    }
+
+    h2 {
+        font-size: 1.4rem;
+        letter-spacing: 0.1rem;
+    }
+
+    h3 {
+        font-size: 1.2rem;
+    }
 }

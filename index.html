@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Dev Café</title>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -33,15 +34,28 @@
 
         <section class="banner">
             <h2>Seu café, sua melhor pausa!</h2>
-            <div class="banner-texto">                
-                <p>Uma cafeteria para quem ama tecnologia.</p>
-                <a href="#cardapio">Conhecer cardápio</a>
+            <div class="banner-texto">
+                <button id="botao" type="button">
+                    Seja bem-vindo
+                </button>           
+                <p>
+                    Seu código precisa de uma pausa? No Dev Café, combinamos café, criatividade e tecnologia em um só lugar.
+                    Seja para resolver aquele bug, desenvolver novas ideias ou simplesmente relaxar, aqui cada gole é um upgrade no seu dia!
+                </p>
+                <button id="btn-revelar" type="button">
+                    Revelar promoção
+                </button>
+                <p id="mensagem-promocao" aria-live="polite">
+                    Temos uma surpresa para você!
+                </p>
             </div>
             <div class="banner-img">
-                <img src="imagem/banners/banner1.png" alt="Visão do local de alimentação do Dev Café">
-                <img src="imagem/banners/banner2.png" alt="Cafeteiras tecnológicas">
-                <img src="imagem/banners/banner3.png" alt="Cafeteiras tecnológicas servindo café">
-                <img src="imagem/banners/banner4.jpg" alt="Caixas de café em Schröers Privatrösterei, Dülmen, Renânia do Norte-Vestfália, Alemanha">
+                <div class="carrossel">
+                    <img src="imagem/banners/banner1.png" alt="Visão do local de alimentação do Dev Café">
+                    <img src="imagem/banners/banner2.png" alt="Cafeteiras tecnológicas">
+                    <img src="imagem/banners/banner3.png" alt="Cafeteiras tecnológicas servindo café">
+                    <img src="imagem/banners/banner4.jpg" alt="Caixas de café">
+                </div>
             </div>
         </section>
 
@@ -56,7 +70,15 @@
                     <img class="produto-img" src="imagem/bebidas/Cpuro.png" alt="Xícara de café">
                     <div class="produto">
                         <h4>C Puro</h4>
-                        <p>Café&#160 <img src="imagem/bebidas/icones/C.svg" width="13" alt="Logo da linguagem de programação C">&#160 expresso intenso e aromático.</p>
+                        <p>Café&nbsp; <img src="imagem/bebidas/icones/C.svg" width="13" alt="Logo da linguagem de programação C">&nbsp; expresso intenso e aromático.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Café espresso e água.</p>
+                            <p><strong>Tamanho:</strong> 50 ml.</p>
+                            <p><strong>Características:</strong> Sabor intenso e aroma marcante.</p>
+                        </div>
                         <p class="preco">R$ 6,00</p>
                     </div>
                 </article>
@@ -64,7 +86,16 @@
                     <img class="produto-img" src = "imagem/bebidas/cappuccino.png" alt="Xícara de café cappuccino">
                     <div class="produto">
                         <h4>Python Cappuccino</h4>
-                        <p>Café&#160 <img src="imagem/bebidas/icones/python.svg" width="14" alt="Logo Python">&#160 com leite e espuma cremosa.</p>
+                        <p>Café&nbsp; <img src="imagem/bebidas/icones/python.svg" width="14" alt="Logo Python">&nbsp; com leite e espuma cremosa.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Café espresso, leite vaporizado e espuma de leite.</p>
+                            <p><strong>Tamanho:</strong> 150 ml.</p>
+                            <p><strong>Características:</strong> Cremoso, encorpado e equilibrado, com espuma densa e contraste suave entre o café e o leite.
+                            </p>
+                        </div>
                         <p class="preco">R$ 12,00</p>
                     </div>
                 </article>
@@ -72,7 +103,16 @@
                     <img class="produto-img" src = "imagem/bebidas/javacafe.png" alt="Xícara de café">
                     <div class="produto">
                         <h4>Java Quente</h4>
-                        <p>Café&#160 <img src="imagem/bebidas/icones/java.svg" width="12" alt="Logo Java">&#160 com chocolate quente.</p>
+                        <p>Café&nbsp; <img src="imagem/bebidas/icones/java.svg" width="12" alt="Logo Java">&nbsp; com chocolate quente.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Café espresso, chocolate quente ou calda/chocolate em pó, leite vaporizado e espuma de leite.</p>
+                            <p><strong>Tamanho:</strong> 180 ml.</p>
+                            <p><strong>Características:</strong> Mais doce, com textura bem cremosa e notas marcantes de cacau combinadas ao café.
+                            </p>
+                        </div>
                         <p class="preco">R$ 14,00</p>
                     </div>                    
                 </article>                
@@ -83,7 +123,16 @@
                     <img class="produto-img" src="imagem/comidas/paodequeijo.png" alt="Pães de queijos em cesta">
                     <div class="produto">
                         <h4>PHPão de queijo</h4>
-                        <p>Pãozinho&#160 <img src="imagem/comidas/icones/PHP.svg" width="28" alt="Logo PHP">&#160 mineiro de queijo.</p>
+                        <p>Pãozinho&nbsp; <img src="imagem/comidas/icones/PHP.svg" width="28" alt="Logo PHP">&nbsp; mineiro de queijo.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Polvilho doce/azedo, queijo (meia cura ou parmesão), leite, óleo, ovos e sal.</p>
+                            <p><strong>Tamanho:</strong> 60 g.</p>
+                            <p><strong>Características:</strong> Casca levemente crocante por fora, miolo macio, elástico e sabor marcante de queijo.
+                            </p>
+                        </div>
                         <p class="preco">R$ 5,00</p>
                     </div>
                 </article>
@@ -91,7 +140,16 @@
                     <img class="produto-img" src = "imagem/comidas/croissant.png" alt="Croissant">
                     <div class="produto">
                         <h4>CroissaNext</h4>
-                        <p>Pão&#160 <img src="imagem/comidas/icones/nextjs.svg" width="50" alt="Logo Next.js">&#160 folhado crocante e sabor amanteigado.</p>
+                        <p>Pão&nbsp; <img src="imagem/comidas/icones/nextjs.svg" width="50" alt="Logo Next.js">&nbsp; folhado crocante e sabor amanteigado.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Farinha de trigo, manteiga, água, leite, açúcar, fermento biológico e sal.</p>
+                            <p><strong>Tamanho:</strong> 90 g.</p>
+                            <p><strong>Características:</strong> Massa folhada leve e aerada, exterior dourado e crocante com interior macio e amanteigado.
+                            </p>
+                        </div>
                         <p class="preco">R$ 10,00</p>
                     </div>                    
                 </article>
@@ -99,7 +157,16 @@
                     <img class="produto-img" src = "imagem/comidas/torta.png" alt="Torta Salgada">
                     <div class="produto">
                         <h4>React Salgada</h4>
-                        <p>Torta&#160 <img src="imagem/comidas/icones/react.svg" width="18" alt="Logo linguagem de programação React">&#160 com massa macia e recheio de carne e queijo.</p>
+                        <p>Torta&nbsp; <img src="imagem/comidas/icones/react.svg" width="18" alt="Logo linguagem de programação React">&nbsp; com massa macia e recheio de carne e queijo.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Massa (farinha de trigo, manteiga/óleo, ovos, leite, fermento) e recheio de frango desfiado temperado com requeijão ou queijo muçarela.</p>
+                            <p><strong>Tamanho:</strong> 150 g.</p>
+                            <p><strong>Características:</strong> Massa macia que derrete na boca com recheio cremoso, bem temperado e suculento.
+                            </p>
+                        </div>
                         <p class="preco">R$ 9,00</p>
                     </div>                    
                 </article>
@@ -107,10 +174,19 @@
             <h3>Sobremesas</h3>
             <div class="categoria">
                 <article>
-                    <img class="produto-img" src = "imagem/sobremesas/bolo.png" alt="Bolo pequeno caseiro" class="produto-img">
+                    <img class="produto-img" src = "imagem/sobremesas/bolo.png" alt="Bolo pequeno caseiro">
                     <div class="produto">
                         <h4>Bolo C#seiro</h4>
-                        <p>Bolo&#160 <img src="imagem/sobremesas/icones/c_sharp.svg" width="25" alt="Logo C#">&#160 doce simples sem conservantes.</p>
+                        <p>Bolo&&nbsp; <img src="imagem/sobremesas/icones/c_sharp.svg" width="25" alt="Logo C#">&nbsp; doce simples sem conservantes.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Farinha de trigo, açúcar, ovos, leite, manteiga ou óleo e fermento em pó.</p>
+                            <p><strong>Tamanho:</strong> 100 g.</p>
+                            <p><strong>Características:</strong> Textura fofa e úmida, sabor suave e acolhedor, ideal para acompanhar café coado ou espresso.
+                            </p>
+                        </div>
                         <p class="preco">R$ 8,00</p>
                     </div>
                 </article>
@@ -118,7 +194,16 @@
                     <img class="produto-img" src = "imagem/sobremesas/brownie.png" alt="brownie">
                     <div class="produto">
                         <h4>BrowNode</h4>
-                        <p>Sobremesa&#160 <img src="imagem/sobremesas/icones/node.svg" width="45" alt="Logo do Node.js">&#160 doce com nozes, castanha e frutas secas.</p>
+                        <p>Sobremesa&nbsp; <img src="imagem/sobremesas/icones/node.svg" width="45" alt="Logo do Node.js">&nbsp; doce com nozes, castanha e frutas secas.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Chocolate meio amargo, manteiga, açúcar, ovos, farinha de trigo e cacau em pó.</p>
+                            <p><strong>Tamanho:</strong> 80 g.</p>
+                            <p><strong>Características:</strong> Casquinha fina e craquelada por cima, interior denso, úmido e sabor intenso de chocolate.
+                            </p>
+                        </div>
                         <p class="preco">R$ 10,00</p>
                     </div>
                 </article>
@@ -126,7 +211,16 @@
                     <img class="produto-img" src = "imagem/sobremesas/cookies.png" alt="Cookies">
                     <div class="produto">
                         <h4>CookieScript</h4>
-                        <p>Sobremesa&#160 <img src="imagem/sobremesas/icones/JavaScript.svg" width="20" alt="Logo JavaScript">&#160 doce de chocolate e nozes.</p>
+                        <p>Sobremesa&nbsp; <img src="imagem/sobremesas/icones/JavaScript.svg" width="20" alt="Logo JavaScript">&nbsp; doce de chocolate e nozes.</p>
+                        <button class="btn-detalhes" type="button" aria-expanded="false">
+                            Ver detalhes
+                        </button>
+                        <div class="detalhes oculto">
+                            <p><strong>Ingredientes:</strong> Farinha de trigo, manteiga, açúcar mascavo, açúcar refinado, ovos, gotas de chocolate e essência de baunilha.</p>
+                            <p><strong>Tamanho:</strong> 60 g.</p>
+                            <p><strong>Características:</strong> Bordas douradas e crocantes com centro macio, levemente caramelizado e repleto de chocolate derretido.
+                            </p>
+                        </div>
                         <p class="preco">R$ 9,00</p>
                     </div>                    
                 </article>
@@ -140,7 +234,7 @@
         <section id="sobre">
             <h2>Sobre nós</h2>
             <div class="footer-texto">
-                <p>Somos uma cafeteria apaixonada por tecnologia, conecta pessoas, café e tecnologia.</p>
+                <p>Somos uma cafeteria apaixonada por tecnologia que conecta pessoas por meio do café e da programação.</p>
                 <p><strong>Horário de funcionamento</strong></p>
                 <p>Segunda a sábado, das 8h às 18h.</p>
             </div>
