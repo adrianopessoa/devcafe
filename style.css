@@ -9,7 +9,8 @@
     --cor-borda: #bdbab8;
     --cor-fundo: #cfdacb;
     --cor-logo: #685c5c;
-    --cor-botao: #aca9a8;
+    --cor-botao1: #aca9a8;
+    --cor-botao2: #888786;
 }
 
 h1{
@@ -46,126 +47,10 @@ p{
     font-family: "Noto Sans KR", sans-serif;
 }
 
-nav {
-    display: flex;
-    gap: 60px;
-}
-
-nav a {
-    text-decoration: none;
-    font-family: "Audiowide", sans-serif;
-    color: var(--cor-primaria);
-}
-
-.banner {
-    margin: 50px 0 150px 0;
-    padding: 0 0.5rem 0 0.5rem;    
-}
-
-.banner h2 {
-    margin-left: 100px;
-}
-
-.banner-texto {
-    margin: 5px 0 20px 130px;
-    color: var(--cor-primaria);
-}
-
-.banner-texto > p{
-    max-width: 650px;
-    line-height: 1.8;
-    margin: 15px 0;
-    color: var(--cor-primaria);
-}
-
-.banner-img {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    overflow: hidden;
-    border-radius: 10px;
-}
-    /*display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Cria quatro colunas que se ajustam ao espaço disponível. */
-    /*gap: 15px;
-    width: 100%;*/
-
-
-/*.banner-img img{
-    width: 100%;
-    height: 400px;
-    object-fit: cover;
-    border-radius: 8px;
-}*/
-
-.banner a {
-    text-decoration: none;
-    font-family: "Audiowide", sans-serif;
-    color: var(--cor-primaria);
-}
-
-/* Container das imagens */
-.carrossel {
-    display: flex;
-    transition: transform 0.8s ease-in-out;
-}
-
-/* Imagens */
-.carrossel img {
-    width: 100%;
-    height: 400px;
-    flex: 0 0 100%;
-    object-fit: cover;
-    border-radius: 8px;
-}
+/* --------- Cabeçalho ----------*/
 
 #container-logo img{
     width: 200px;
-}
-
-/* BOTÃO */
-#botao {
-    display: block;
-    margin: 20px 0;
-    padding: 8px 15px;
-    background-color: var(--cor-botao);
-    color: var(--cor-primaria);
-    border: none;
-    border-radius: 10px;
-    font-family: "Audiowide", sans-serif;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: background-color 0.3s ease, transform 0.3s ease;
-}
-
-#botao:hover {
-    color: #000000;
-    background-color: var(--cor-logo);
-    transform: scale(1.05);
-}
-
-#botao:active {
-    transform: scale(0.95);
-}
-
-/* Botão de promoção */ 
-#btn-revelar {
-    margin-top: 15px;
-    padding: 8px 15px;
-    background-color: var(--cor-botao);
-    color: var(--cor-primaria);
-    border: none;
-    border-radius: 10px;
-    font-family: "Audiowide", sans-serif;
-    font-size: 0.8rem;
-    cursor: pointer;
-    transition: 0.3s ease;
-}
- 
-#btn-revelar:hover {
-    color: #000000;
-    background-color: var(--cor-logo);
-    transform: scale(1.05);
 }
 
 #inicio a{
@@ -184,6 +69,82 @@ nav a {
     border:  3px var(--cor-primaria) solid;
     border-radius: 15px
 }
+
+nav {
+    display: flex;
+    gap: 60px;
+}
+
+nav a {
+    text-decoration: none;
+    font-family: "Audiowide", sans-serif;
+    color: var(--cor-primaria);
+}
+
+/* ---------- Banner --------- */
+
+.banner {
+    margin: 50px 0 150px 0;
+    padding: 0 0.5rem 0 0.5rem;    
+}
+
+.banner h2 {
+    margin-left: 100px;
+}
+
+.banner-texto {
+    margin: 5px 0 20px 130px;
+    color: var(--cor-primaria);
+}
+
+.banner-texto p {
+    overflow-wrap: break-word;
+    text-align: justify;
+}
+
+.banner-img {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.banner-img img{
+    width: 100%;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.banner a {
+    text-decoration: none;
+    font-family: "Audiowide", sans-serif;
+    color: var(--cor-primaria);
+}
+
+/* -------- Botões ------------- */
+button {
+    display: block;
+    margin: 20px 0;
+    padding: 8px 15px;
+    background-color: var(--cor-botao1);
+    color: var(--cor-primaria);
+    border: none;
+    border-radius: 10px;
+    font-family: "Audiowide", sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+button:hover {
+    background-color: var(--cor-botao2);
+}
+
+/* ---------- Corpo da página ------------ */
 
 body{
     background-color: var(--cor-fundo);
@@ -206,7 +167,7 @@ body{
     padding: 0 10px;
 }
 
-/* Cards */
+/* --------------- Cards ----------------- */
 article {
     width: 100%;
     max-width: 400px;
@@ -224,7 +185,7 @@ article {
 
 .produto-img {
     width: 150px;
-    flex-shrink: 0;
+    flex-shrink: 0; /* impede que um item flexível encolha para caber no espaço disponível */
     transition: transform 0.5s ease;
 }
 
@@ -239,51 +200,14 @@ article {
     overflow-wrap: break-word;
 }
 
-/* ----------Botão detalhes dos Produtos ------------ */
-.btn-detalhes {
-    margin-top: 15px;
-    padding: 10px 15px;
-
-    background-color: var(--cor-botao);
-    color: var(--cor-primaria);
-
-    border: none;
-    border-radius: 10px;
-
-    font-family: "Audiowide", sans-serif;
-    font-size: 0.8rem;
-
-    cursor: pointer;
-
-    transition: background-color 0.3s ease,
-                transform 0.3s ease;
-}
-
-.btn-detalhes:hover {
-    color: #000000;
-    background-color: var(--cor-logo);
-    transform: scale(1.05);
-}
-
-.btn-detalhes:active {
-    transform: scale(0.95);
-}
-
-.btn-detalhes:focus-visible {
-    outline: 2px solid var(--cor-primaria);
-    outline-offset: 3px;
-}
+/* ----------Detalhes dos Produtos ------------ */
 
 .detalhes {
     margin-top: 15px;
     padding: 10px;
-
-    background-color: var(--cor-fundo);
-
-    border: 2px solid var(--cor-borda);
-    border-radius: 10px;
-
     color: var(--cor-primaria);
+    background-color: var(--cor-fundo);
+    border-radius: 20px;
 }
 
 .detalhes p {
@@ -310,7 +234,7 @@ article:hover {
     transform: scale(1.15);
 }
 
-/* ------ Rodapé ----- */
+/* ------------------ Rodapé ---------------- */
 
 footer {
     margin: 150px 0 50px 100px;
@@ -335,13 +259,8 @@ footer {
   font-style: normal;
 }
 
-@media (max-width: 768px) {
-
-    nav {
-        gap: 10px;
-        flex-direction: column;
-        align-items: center;
-    }
+/* ----------- Ajuste para telas menores --------------- */
+@media (max-width: 900px) {
 
     .banner h2,
     .banner-texto,
@@ -385,51 +304,5 @@ footer {
 
     footer {
         margin: 80px 16px 30px;
-    }
-}
-
-
-/* Telas pequenas */
-@media (max-width: 480px) {
-
-    .banner-img {
-        grid-template-columns: 1fr;
-    }
-
-    .banner-img img {
-        height: 250px;
-    }
-
-    article {
-        gap: 10px;
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .produto {
-        width: 100%;
-    }
-
-    .produto-img {
-        width: 120px;
-        height: auto;
-        object-fit: contain;
-    }
-
-    .btn-detalhes {
-        width: 100%;
-    }
-
-    .preco {
-        font-size: 1.5rem;
-    }
-
-    h2 {
-        font-size: 1.4rem;
-        letter-spacing: 0.1rem;
-    }
-
-    h3 {
-        font-size: 1.2rem;
     }
 }

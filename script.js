@@ -1,81 +1,3 @@
-// Carrossel //
-const carrossel = document.querySelector(".carrossel");
-
-const imagens = document.querySelectorAll(".carrossel img");
-
-let indiceAtual = 0;
-let intervaloCarrossel;
-
-// Clonando a primeira imagem
-const primeiraImagem = imagens[0].cloneNode(true);
-
-primeiraImagem.setAttribute("aria-hidden", "true");
-primeiraImagem.alt = "";
-
-carrossel.appendChild(primeiraImagem);
-
-
-// Função para avançar
-function passarImagem() {
-
-    indiceAtual++;
-
-    carrossel.style.transition = "transform 0.8s ease-in-out";
-
-    carrossel.style.transform =
-        `translateX(-${indiceAtual * 100}%)`;
-
-}
-
-
-// Quando a animação terminar
-carrossel.addEventListener("transitionend", function(evento) {
-
-    if (evento.propertyName !== "transform") return;
-
-    if (indiceAtual === imagens.length) {
-
-        // Desativa a animação
-        carrossel.style.transition = "none";
-
-        // Volta para a primeira imagem
-        indiceAtual = 0;
-
-        carrossel.style.transform = "translateX(0%)";
-
-    }
-
-});
-
-
-// Inicia a troca automática
-function iniciarCarrossel() {
-
-    clearInterval(intervaloCarrossel);
-
-    intervaloCarrossel = setInterval(passarImagem, 3000);
-
-}
-
-
-// Pausa quando o mouse entra
-carrossel.addEventListener("mouseenter", function() {
-
-    clearInterval(intervaloCarrossel);
-
-});
-
-
-// Continua quando o mouse sai
-carrossel.addEventListener("mouseleave", function() {
-
-    iniciarCarrossel();
-
-});
-
-
-// Inicia automaticamente
-iniciarCarrossel();
 
 //  DESAFIO 7  //
 // Nome do estabelecimento
@@ -132,7 +54,7 @@ botaoBoasVindas.addEventListener("click", function() {
 
 //   DESAFIO 10   //
 // Selecionando os elementos
-const botaoRevelar = document.querySelector("#btn-revelar");
+const botaoRevelar = document.querySelector("#botao-revelar");
 const mensagemPromocao = document.querySelector("#mensagem-promocao");
  
 // Guardando a mensagem original
@@ -158,9 +80,9 @@ botaoRevelar.addEventListener("click", function() {
 
 //  DESAFIO 10  //
 // Selecionando todos os botões de detalhes
-const botoesDetalhes = document.querySelectorAll(".btn-detalhes");
+const botoesDetalhes = document.querySelectorAll(".botao-detalhes");
 
-// Percorrendo os botões
+// Percorrendo os botões (tipo for do python)
 botoesDetalhes.forEach(function(botao) {
 
     // Adicionando evento de clique
@@ -176,12 +98,10 @@ botoesDetalhes.forEach(function(botao) {
         if (detalhes.classList.contains("oculto")) {
 
             botao.textContent = "Ver detalhes";
-            botao.setAttribute("aria-expanded", "false");
 
         } else {
 
             botao.textContent = "Ocultar detalhes";
-            botao.setAttribute("aria-expanded", "true");
 
         }
 
